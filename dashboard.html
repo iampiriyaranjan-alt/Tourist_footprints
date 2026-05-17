@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tourist Footprints Dashboard</title>
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center fixed;
+      background-size: cover;
+      color: #fff;
+      position: relative;
+      height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      max-width: 1000px;
+      margin: 60px auto;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 45px;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 10px #000;
+      color: #ffde59;
+    }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .icon-box {
+      background: rgba(255, 255, 255, 0.95);
+      color: #000;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+    }
+
+    .icon-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(255, 200, 0, 0.4);
+    }
+
+    .icon-box i {
+      font-size: 50px;
+      color: #ff914d;
+      margin-bottom: 15px;
+    }
+
+    .icon-box h3 {
+      margin-top: 10px;
+    }
+
+    .icon-box::after {
+      content: '';
+      background: url('https://cdn.pixabay.com/photo/2020/11/27/07/14/globe-5781847_1280.png') no-repeat;
+      background-size: contain;
+      opacity: 0.1;
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 60px;
+      height: 60px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.9);
+      color: white;
+      text-align: center;
+      padding-top: 60px;
+    }
+
+    .modal-content {
+      font-size: 24px;
+      max-width: 90%;
+      margin: auto;
+      max-height: 85vh;
+      overflow: auto;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      font-size: 30px;
+      cursor: pointer;
+      color: white;
+    }
+
+    iframe {
+      width: 100%;
+      height: 80vh;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .floating-gif {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 120px;
+      opacity: 0.9;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating tourism gif -->
+  <img src="https://media.giphy.com/media/d6H8U6r7pZfWQ/giphy.gif" class="floating-gif" alt="Tourism Animation">
+
+  <!-- Main content -->
+  <div class="container">
+    <h1>Tourist Footprints Dashboard</h1>
+    <div class="icon-grid">
+      <div class="icon-box" onclick="openModal('team')">
+        <i class="fas fa-users"></i>
+        <h3>Team Members</h3>
+      </div>
+      <div class="icon-box" onclick="openModal('title')">
+        <i class="fas fa-map-marked-alt"></i>
+        <h3>Project Title</h3>
+      </div>
+      <div class="icon-box" onclick="openModal('description')">
+        <i class="fas fa-info-circle"></i>
+        <h3>Project Description</h3>
+      </div>
+      <div class="icon-box" onclick="openModal('dashboard')">
+        <i class="fas fa-tachometer-alt"></i>
+        <h3>Dashboard</h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div class="modal" id="team">
+    <div class="close-btn" onclick="closeModal('team')">&times;</div>
+    <div class="modal-content">
+      <h2>Team Members</h2>
+      <p>1. PRABANJNA SHREE - 927623BAD076</p>
+      <p>2. SANDHIYA S - 927623BAD097</p>
+      <p>3. VAISHALI G - 927623BAD118</p>
+    </div>
+  </div>
+
+  <div class="modal" id="title">
+    <div class="close-btn" onclick="closeModal('title')">&times;</div>
+    <div class="modal-content">
+      <h2>Project Title</h2>
+      <p>Tourist Footprints</p>
+    </div>
+  </div>
+
+  <div class="modal" id="description">
+    <div class="close-btn" onclick="closeModal('description')">&times;</div>
+    <div class="modal-content">
+      <h2>Project Description</h2>
+      <p>A system to track and visualize tourist travel patterns and their environmental impact using geolocation and data analytics.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="dashboard">
+    <div class="close-btn" onclick="closeModal('dashboard')">&times;</div>
+    <div class="modal-content">
+      <h2>Interactive Dashboard</h2>
+      <iframe src="https://us3.ca.analytics.ibm.com/bi/?perspective=dashboard&id=i90640EE3F9F64AC5B19BA80A9FA6218E&objRef=i90640EE3F9F64AC5B19BA80A9FA6218E&options%5BdisableGlassPrefetch%5D=true&options%5Bcollections%5D%5BcanvasExtension%5D%5Bid%5D=com.ibm.bi.dashboard.canvasExtension&options%5Bcollections%5D%5BfeatureExtension%5D%5Bid%5D=com.ibm.bi.dashboard.core-features&options%5Bcollections%5D%5Bbuttons%5D%5Bid%5D=com.ibm.bi.dashboard.buttons&options%5Bcollections%5D%5Bwidget%5D%5Bid%5D=com.ibm.bi.dashboard.widgets&options%5Bcollections%5D%5BcontentFeatureExtension%5D%5Bid%5D=com.ibm.bi.dashboard.content-features&options%5Bcollections%5D%5BsaveServices%5D%5Bid%5D=com.ibm.bi.dashboard.saveServices&options%5Bcollections%5D%5Btemplates%5D%5Bid%5D=com.ibm.bi.dashboard.templates&options%5Bcollections%5D%5BvisualizationExtension%5D%5Bid%5D=com.ibm.bi.dashboard.visualizationExtensionCA&options%5Bcollections%5D%5BboardModel%5D%5Bid%5D=com.ibm.bi.dashboard.boardModelExtension&options%5Bcollections%5D%5BcontentTypes%5D%5Bid%5D=com.ibm.bi.dashboard.contentTypes&options%5Bcollections%5D%5BserviceExtension%5D%5Bid%5D=com.ibm.bi.dashboard.serviceExtension&options%5Bcollections%5D%5BlayoutExtension%5D%5Bid%5D=com.ibm.bi.dashboard.layoutExtension&options%5Bcollections%5D%5BcolorSetExtensions%5D%5Bid%5D=com.ibm.bi.dashboard.colorSetExtensions&options%5Bconfig%5D%5Bproduct%5D=CA&options%5Bconfig%5D%5BeditPropertiesLabel%5D=true&options%5Bconfig%5D%5BenableCustomVisualizations%5D=true&options%5Bconfig%5D%5BassetTags%5D%5B%5D=dashboard&options%5Bconfig%5D%5BfilterDock%5D=true&options%5Bconfig%5D%5BshowMembers%5D=true&options%5Bconfig%5D%5Bupgrades%5D=dashboard-core%2Fjs%2Fdashboard%2Fupgrades&options%5Bconfig%5D%5BassetType%5D=exploration&options%5Bconfig%5D%5BgeoService%5D=CA&options%5Bconfig%5D%5BsmartTitle%5D=true&options%5Bconfig%5D%5BnavigationGroupAction%5D=true&options%5Bconfig%5D%5BenableDataQuality%5D=false&options%5Bconfig%5D%5BmemberCalculation%5D=false&isAuthoringMode=false&boardId=i90640EE3F9F64AC5B19BA80A9FA6218E"></iframe>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).style.display = 'block';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === "Escape") {
+        document.querySelectorAll('.modal').forEach(m => m.style.display = 'none');
+      }
+    });
+  </script>
+
+</body>
+</html>
